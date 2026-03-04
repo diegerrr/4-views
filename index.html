@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hasselblad Character Sheet | Professional Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Outfit:wght@300;400&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        charcoal: '#0A0A0A',
+                        gallery: '#1A1A1A',
+                        accent: '#F0F0F0',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Outfit', 'sans-serif'],
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 1.2s ease-out forwards',
+                        'reveal': 'reveal 1.5s cubic-bezier(0.77, 0, 0.175, 1) forwards',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0', transform: 'translateY(10px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        reveal: {
+                            '0%': { transform: 'scale(0.98)', opacity: '0' },
+                            '100%': { transform: 'scale(1)', opacity: '1' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0A0A0A;
+            color: #F0F0F0;
+            overflow-x: hidden;
+        }
+        
+        /* Glassmorphism Header */
+        header {
+            background: rgba(10, 10, 10, 0.7);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .image-container {
+            perspective: 1000px;
+        }
+
+        .portfolio-image {
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.6s ease;
+        }
+
+        .portfolio-image:hover {
+            transform: scale(1.01);
+            box-shadow: 0 30px 60px -12px rgba(0, 0, 0, 0.7);
+        }
+
+        /* Smooth scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0A0A0A;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #333;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-white selection:text-black">
+
+    <!-- Subtle Header -->
+    <header class="fixed top-0 left-0 w-full z-50 py-6 px-8 flex justify-center items-center">
+        <h1 class="font-display text-sm tracking-[0.4em] uppercase opacity-60 animate-fade-in">
+            Hasselblad Character Sheet
+        </h1>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="min-h-screen flex flex-col items-center justify-center pt-24 pb-12 px-4 sm:px-8 lg:px-16">
+        
+        <!-- Image Wrapper -->
+        <div class="w-full max-w-6xl mx-auto space-y-12 flex flex-col items-center">
+            
+            <!-- Iterating through provided images -->
+            <div class="image-container animate-reveal w-full flex flex-col items-center gap-16">
+                
+                <div class="group relative w-full flex justify-center">
+                    <img src='https://opal.google/board/blobs/a671fe87-cbf2-47d7-91d2-7aa261a60d7b' alt='Professional Character Profile - Shot 1' class="portfolio-image max-w-full h-auto rounded-sm ring-1 ring-white/10" loading="lazy">
+                </div>
+
+                <div class="group relative w-full flex justify-center">
+                    <img src='https://opal.google/board/blobs/c84855bd-a393-4dba-8a98-7d1b421e5b0e' alt='Professional Character Profile - Shot 2' class="portfolio-image max-w-full h-auto rounded-sm ring-1 ring-white/10" loading="lazy">
+                </div>
+
+                <div class="group relative w-full flex justify-center">
+                    <img src='https://opal.google/board/blobs/f7cd68f8-4711-4c60-bc6d-bd19e0d43b38' alt='Professional Character Profile - Shot 3' class="portfolio-image max-w-full h-auto rounded-sm ring-1 ring-white/10" loading="lazy">
+                </div>
+
+                <div class="group relative w-full flex justify-center">
+                    <img src='https://opal.google/board/blobs/688f9370-4241-4783-a8fa-bc6c07de4316' alt='Professional Character Profile - Shot 4' class="portfolio-image max-w-full h-auto rounded-sm ring-1 ring-white/10" loading="lazy">
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Minimal Navigation/Interaction hint -->
+        <div class="mt-16 mb-8 text-center opacity-30 animate-fade-in delay-700">
+            <p class="text-[10px] tracking-[0.3em] uppercase">High Fidelity Character Study &copy; MMXXIV</p>
+        </div>
+    </main>
+
+    <script>
+        // Adding a subtle mouse-parallax effect to the images for that premium feel
+        document.addEventListener('mousemove', (e) => {
+            const images = document.querySelectorAll('.portfolio-image');
+            const x = (window.innerWidth / 2 - e.pageX) / 50;
+            const y = (window.innerHeight / 2 - e.pageY) / 50;
+            
+            images.forEach(img => {
+                const rect = img.getBoundingClientRect();
+                // Only apply if visible in viewport
+                if (rect.top < window.innerHeight && rect.bottom > 0) {
+                    img.style.transform = `rotateY(${x}deg) rotateX(${-y}deg) scale(1.01)`;
+                }
+            });
+        });
+
+        // Reset transform when mouse leaves or stops
+        document.addEventListener('mouseleave', () => {
+             const images = document.querySelectorAll('.portfolio-image');
+             images.forEach(img => {
+                img.style.transform = `rotateY(0deg) rotateX(0deg) scale(1)`;
+            });
+        });
+    </script>
+</body>
+</html>
